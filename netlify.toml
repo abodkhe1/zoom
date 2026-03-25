@@ -1,0 +1,42 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/admin/login"
+  to = "/.netlify/functions/auth-admin-login"
+  status = 200
+
+[[redirects]]
+  from = "/api/meetings/:meetingId/start"
+  to = "/.netlify/functions/meetings-start?meetingId=:meetingId"
+  status = 200
+
+[[redirects]]
+  from = "/api/meetings/:meetingId/public"
+  to = "/.netlify/functions/meetings-public?meetingId=:meetingId"
+  status = 200
+
+[[redirects]]
+  from = "/api/meetings"
+  to = "/.netlify/functions/meetings"
+  status = 200
+
+[[redirects]]
+  from = "/api/livekit/token"
+  to = "/.netlify/functions/livekit-token"
+  status = 200
+
+# SPA fallback - must be last
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
